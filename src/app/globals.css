@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #1a1714;
+  --paper: #f5f0e8;
+  --paper-mid: #ede6d8;
+  --paper-dark: #ddd4c0;
+  --brush: #8b1a1a;
+  --brush-light: #b33a3a;
+  --gold: #a67c3d;
+  --gold-light: #c9a55a;
+  --text-primary: #2a2420;
+  --text-secondary: #6b5e52;
+  --text-muted: #a09080;
+  --border: #d4c8b4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--paper);
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 300;
+}
+
+.font-display {
+  font-family: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+}
+
+/* 宣纸纹理背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(180,160,120,0.08) 28px,
+      rgba(180,160,120,0.08) 29px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 红色印章动画 */
+@keyframes stampIn {
+  0% { transform: scale(1.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.95) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.stamp-anim { animation: stampIn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.4s ease forwards; }
+
+/* 毛笔风格分隔线 */
+.brush-line {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--brush) 20%, var(--brush) 80%, transparent);
+  opacity: 0.3;
+}
+
+/* 输入框 */
+.ink-input {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--paper-dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.ink-input:focus {
+  border-color: var(--brush);
+  border-bottom-color: var(--brush);
+  box-shadow: 0 2px 0 0 rgba(139,26,26,0.15);
+  background: rgba(255,255,255,0.8);
+}
+
+/* 按钮 */
+.btn-primary {
+  background: var(--brush);
+  color: var(--paper);
+  font-family: 'Noto Serif SC', serif;
+  letter-spacing: 0.15em;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover:not(:disabled) { background: var(--brush-light); }
+.btn-primary:active:not(:disabled) { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 书籍卡片 */
+.book-card {
+  background: rgba(255,255,255,0.4);
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.book-card:hover:not(:disabled) {
+  border-left-color: var(--brush);
+  background: rgba(255,255,255,0.7);
+  transform: translateX(3px);
+}
+
+/* 引用块 */
+.quote-block {
+  border-left: 3px solid var(--gold);
+  background: rgba(166,124,61,0.05);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
